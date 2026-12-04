@@ -1,0 +1,39 @@
+{
+  "name": "eng-learning-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "ai:dev": "node --env-file-if-exists=server/.env.local server/index.mjs",
+    "test": "vitest run && npm run test:server",
+    "test:server": "node --test server/ai-proxy.test.mjs",
+    "cap:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "android:apk": "npm run build && cap sync android && cd android && gradlew.bat assembleDebug",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@tauri-apps/api": "^2.12.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "@tauri-apps/cli": "^2.12.6",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^5.1.1"
+  }
+}
